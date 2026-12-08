@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0e6b63">
+<title>مدیریت NN حساب - فقط برای نقیب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f1f5f6;--card:#fff;--ink:#16302d;--mut:#60787a;--ac:#0e8a79;--ac2:#0a6b5e;--ln:#e3ecec;--bad:#e5484d;--ok:#17a38a;--warn:#f59e0b}
+html,body{background:var(--bg);color:var(--ink);font:500 16px/1.6 Tahoma,'Segoe UI',Arial,sans-serif;min-height:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--ln);padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 12px -6px rgba(10,60,55,.2)}
+.top b{flex:1;color:var(--ac2);font-size:17px}
+.wrap{max-width:920px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.tab{flex:none;padding:10px 16px;border-radius:14px;border:1.5px solid var(--ln);background:var(--card);color:var(--mut);font-weight:700;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 8px 16px -8px var(--ac)}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(10,60,55,.05),0 8px 22px -12px rgba(10,60,55,.2)}
+.c h3{font-size:17px;margin-bottom:10px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;box-shadow:0 8px 16px -8px var(--ac)}
+.btn.g{background:var(--card);color:var(--ac);border:1.5px solid var(--ac);box-shadow:none}.btn.d{background:var(--bad);box-shadow:none}
+.btn.s{padding:7px 12px;font-size:13px;border-radius:10px;box-shadow:none}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:140px}
+label{display:block;margin-top:12px;font-size:13px;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--ln);background:#fff;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(14,138,121,.16)}
+.ltr{direction:ltr;text-align:left;font-family:Consolas,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.k{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;border-inline-start:4px solid var(--c,var(--ac))}.k small{display:block;color:var(--mut)}.k b{font-size:24px}
+.cu{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.cu:last-child{border:0}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,var(--ac),var(--ac2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.cu .in{flex:1;min-width:0}.cu small{color:var(--mut);display:block;word-break:break-all}
+.st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;margin-top:3px}
+.st.ok{background:rgba(23,163,138,.14);color:#0b6b57}.st.wn{background:rgba(245,158,11,.16);color:#9a5b00}.st.bd{background:rgba(229,72,77,.13);color:#c4262c}.st.gr{background:#e8eeee;color:#51686a}.st.pm{background:rgba(124,92,240,.14);color:#5a3fd0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.chip{padding:8px 14px;border-radius:99px;border:1.5px solid var(--ln);background:#fff;color:var(--mut);font-weight:700;cursor:pointer}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.plan{padding:14px 6px;border-radius:14px;border:2px solid var(--ln);background:#fff;text-align:center;font-weight:800;cursor:pointer}.plan small{display:block;color:var(--mut);font-weight:600}.plan.on{border-color:var(--ac);background:rgba(14,138,121,.1);color:var(--ac2)}
+.ov{position:fixed;inset:0;background:rgba(5,30,27,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sh{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px}
+@media(min-width:700px){.ov{align-items:center}.sh{border-radius:22px}}
+.code{background:#0b1f1d;color:#7ff5d8;border-radius:14px;padding:14px;word-break:break-all;font:600 14px/1.6 Consolas,monospace;direction:ltr;text-align:left;user-select:all}
+.m{color:var(--mut);font-size:13.5px}.bad{color:var(--bad)}.okc{color:var(--ok)}
+.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#052f2b,#0a5a52)}
+.lock .c{max-width:420px;width:100%;text-align:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0b1f1d;color:#fff;padding:10px 18px;border-radius:99px;z-index:50;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 6px;border-bottom:1px solid var(--ln);text-align:right}
+</style></head><body>
+<div id="app"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=new TextEncoder(),dec=new TextDecoder();
+/* کلیدهای عمومی که برنامه‌ی NN حساب به آن‌ها اعتماد دارد */
+const KNOWN=[{n:'کلید فعلی برنامه',x:'qRysf5k1SXMrusp7TYzzJ3RsQH4S6QXpApUyC3D6NSk',y:'twj7ZkBcWgbqBW1sZddRz9qsOvszWAynT7iVVThnVfY'},{n:'کلید قبلی برنامه',x:'eexAbmZNka9dRsmamIzU4NtvA_X6ZxEBfiP6JNjsB7I',y:'mWsOh9MZsLO2zf-ObovQD8NkWXC00iihFKCtasNbCvQ'}];
+const VAULT='nnadm2.vault',IDLE_MS=5*60*1000;
+let V=null,VK=null,SALT=null,SK=null,TAB='dash',FILT='all',QS='',LT=null;
+/* ---------- رمزنگاری ---------- */
+const b64u=b=>{let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u};
+async function kdf(pin,salt){const k=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj)));return {iv:b64u(iv),ct:b64u(ct)}}
+async function unseal(key,box){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(box.iv)},key,ub64(box.ct))))}
+async function save(){const b=await seal(VK,V);localStorage.setItem(VAULT,JSON.stringify({v:1,salt:b64u(SALT),iv:b.iv,ct:b.ct}))}
+const pubOf=j=>({kty:'EC',crv:'P-256',x:j.x,y:j.y,ext:true,key_ops:['verify']});
+async function useKey(jwk){SK=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:jwk.x,y:jwk.y,d:jwk.d},{name:'ECDSA',namedCurve:'P-256'},false,['sign'])}
+const matchKnown=j=>KNOWN.find(k=>k.x===j.x&&k.y===j.y);
+const fp=j=>j.x.slice(0,6)+'…'+j.y.slice(-4);
+/* ---------- تاریخ (UTC؛ مثل بررسی لایسنس در برنامه) ---------- */
+const todayU=()=>new Date().toISOString().slice(0,10);
+const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const diffDays=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5);
+function addMonths(d,n){const p=d.split('-').map(Number),t=new Date(Date.UTC(p[0],p[1]-1+n,1)),last=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();t.setUTCDate(Math.min(p[2],last));return t.toISOString().slice(0,10)}
+const jd=d=>d?new Date(d+'T00:00:00Z').toLocaleDateString('fa-AF-u-ca-persian-nu-latn',{timeZone:'UTC'}):'—';
+/* ---------- ابزارها ---------- */
+const norm=s=>String(s||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+const fmtDev=s=>{s=norm(s);return s.replace(/(.{4})(?=.)/g,'$1-')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function wa(phone,text){let d=String(phone||'').replace(/\D/g,'');if(d[0]==='0')d='93'+d.slice(1);else if(d.length===9)d='93'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(text)}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('کپی شد')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('کپی شد')}catch(x){toast('کپی نشد؛ دستی کپی کنید')}a.remove()}}
+function download(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function sheet(h){closeSheet();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML='<div class="sh">'+h+'</div>';o.addEventListener('mousedown',e=>{if(e.target===o)closeSheet()});document.body.appendChild(o)}
+function closeSheet(){const o=$('#ov');if(o)o.remove()}
+/* ---------- وضعیت مشتری ---------- */
+function lastAct(c){return (c.history||[]).slice().sort((a,b)=>a.at-b.at).pop()}
+function status(c){const h=lastAct(c);if(!h)return {k:'gr',t:'هنوز فعال نشده',s:0,days:null};if(h.e==null)return {k:'pm',t:'دائمی',s:5,days:null,e:null};const dl=diffDays(todayU(),h.e);if(dl<0)return {k:'bd',t:'تمام‌شده ('+(-dl)+' روز پیش)',s:3,days:dl,e:h.e};if(dl<=30)return {k:'wn',t:'به‌زودی تمام می‌شود · '+dl+' روز',s:2,days:dl,e:h.e};return {k:'ok',t:'فعال · '+dl+' روز مانده',s:1,days:dl,e:h.e}}
+/* ---------- پیدا کردن کلید قدیمی در حافظه‌ی همین مرورگر ---------- */
+function findJwk(o,out,depth){if(o==null||depth>7)return;if(typeof o==='string'){const t=o.trim();if(t[0]==='{'||t[0]==='['){try{findJwk(JSON.parse(t),out,depth+1)}catch(e){}}return}
+if(typeof o!=='object')return;if(o.kty==='EC'&&o.crv==='P-256'&&o.d&&o.x&&o.y){out.push({kty:'EC',crv:'P-256',x:o.x,y:o.y,d:o.d});return}
+for(const k in o){try{findJwk(o[k],out,depth+1)}catch(e){}}}
+function idbOpen(name){return new Promise(r=>{try{const q=indexedDB.open(name);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);q.onblocked=()=>r(null)}catch(e){r(null)}})}
+function idbAll(db,st){return new Promise(r=>{try{const q=db.transaction(st,'readonly').objectStore(st).getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])}catch(e){r([])}})}
+async function scanKeys(){const out=[];for(const S of [localStorage,sessionStorage]){for(let i=0;i<S.length;i++){const k=S.key(i);if(k===VAULT)continue;findJwk(S.getItem(k),out,0)}}
+try{if(indexedDB.databases){const dbs=await indexedDB.databases();for(const d of dbs){if(!d.name)continue;const db=await idbOpen(d.name);if(!db)continue;for(const st of Array.from(db.objectStoreNames)){const vals=await idbAll(db,st);for(const v of vals){const walk=async(o,dp)=>{if(o==null||dp>5)return;if(typeof CryptoKey!=='undefined'&&o instanceof CryptoKey){if(o.type==='private'&&o.extractable&&o.algorithm&&o.algorithm.name==='ECDSA'){try{out.push(await crypto.subtle.exportKey('jwk',o))}catch(e){}}return}
+if(typeof o==='object'){for(const k in o){try{await walk(o[k],dp+1)}catch(e){}}}else findJwk(o,out,0)};await walk(v,0);findJwk(v,out,0)}}db.close()}}}catch(e){}
+const seen={};return out.filter(j=>{const k=j.x+j.y;if(seen[k])return false;seen[k]=1;return true}).map(j=>({kty:'EC',crv:'P-256',x:j.x,y:j.y,d:j.d}))}
+/* ---------- صفحه‌ها ---------- */
+function setIdle(){clearTimeout(LT);LT=setTimeout(lockNow,IDLE_MS)}
+['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>{if(V)setIdle()},{passive:true}));
+function lockNow(){V=null;VK=null;SK=null;closeSheet();boot()}
+function boot(){if(!(window.crypto&&crypto.subtle)){$('#app').innerHTML='<div class="lock"><div class="c"><h3>این صفحه باید با آدرس https باز شود</h3></div></div>';return}localStorage.getItem(VAULT)?lockScr():setupScr()}
+function lockScr(){$('#app').innerHTML='<div class="lock"><div class="c"><h3 style="font-size:22px">مدیریت NN حساب</h3><div class="m" style="margin:6px 0 12px">این صفحه فقط برای توست. آدرسش را به کسی نده.</div><input id="pin" type="password" inputmode="numeric" placeholder="رمز" style="text-align:center" onkeydown="if(event.key===\'Enter\')unlock()"><div id="perr" class="bad m" style="min-height:22px;margin-top:6px"></div><button class="btn" style="width:100%;margin-top:8px" onclick="unlock()">ورود</button></div></div>';setTimeout(()=>{const p=$('#pin');if(p)p.focus()},50)}
+async function unlock(){const pin=$('#pin').value;if(!pin)return;$('#perr').textContent='…';try{const box=JSON.parse(localStorage.getItem(VAULT));SALT=ub64(box.salt);VK=await kdf(pin,SALT);V=await unseal(VK,box);await useKey(V.key);setIdle();main()}catch(e){V=null;VK=null;$('#perr').textContent='رمز درست نیست'}}
+function setupScr(){$('#app').innerHTML='<div class="lock"><div class="c"><h3 style="font-size:22px">ساخت رمز</h3><div class="m" style="margin:6px 0 12px">این رمز اطلاعات مشتری‌ها و کلید شما را در همین مرورگر قفل می‌کند. فراموش نکنید؛ بازیابی ندارد.</div><input id="p1" type="password" placeholder="رمز (حداقل ۴ حرف)" style="text-align:center"><input id="p2" type="password" placeholder="تکرار رمز" style="text-align:center"><div id="perr" class="bad m" style="min-height:22px;margin-top:6px"></div><button class="btn" style="width:100%;margin-top:8px" onclick="setupPin()">ادامه</button></div></div>'}
+let PENDING_PIN='';
+function setupPin(){const a=$('#p1').value,b=$('#p2').value;if(a.length<4)return $('#perr').textContent='رمز حداقل ۴ حرف باشد';if(a!==b)return $('#perr').textContent='دو رمز یکی نیست';PENDING_PIN=a;keyWizard()}
+async function keyWizard(){$('#app').innerHTML='<div class="lock"><div class="c" style="text-align:right"><h3>کلید فعال‌سازی</h3><div class="m">کلید همان چیزی است که کد می‌سازد. اگر قبلاً با صفحه‌ی مدیریت قدیمی کد می‌ساختید، بهتر است همان کلید را برگردانید تا برنامه‌ی مشتری‌ها عوض نشود.</div><div id="kw" class="m" style="margin-top:12px">در حال جستجوی کلید قبلی در همین مرورگر…</div></div></div>';
+const found=await scanKeys();let h='';
+if(found.length){h+='<div style="margin-top:10px"><b>کلید پیدا شده در این مرورگر</b></div>'+found.map((j,i)=>{const k=matchKnown(j);return '<div class="c" style="margin:8px 0;padding:12px"><div class="m ltr">'+esc(fp(j))+'</div>'+(k?'<div class="okc"><b>✓ '+k.n+'</b> — برنامه به این کلید اعتماد دارد</div>':'<div class="bad">این کلید در برنامه ثبت نیست (باید به برنامه اضافه شود)</div>')+'<button class="btn s" style="margin-top:8px" onclick="pickFound('+i+')">استفاده از این کلید</button></div>'}).join('')}
+else h+='<div class="m" style="margin-top:10px">در این مرورگر کلید قبلی پیدا نشد.</div>';
+h+='<div style="margin-top:14px"><b>یا کلید را از فایل کپی برگردانید</b></div><input type="file" id="kf" accept=".json,.txt" onchange="pickFile(this.files[0])"><div id="kfe" class="bad m"></div>';
+h+='<div style="margin-top:14px"><b>یا کلید تازه بسازید</b></div><div class="m">با کلید تازه، باید کلید عمومی را به برنامه اضافه کنید (کلیدهای قبلی در برنامه می‌مانند).</div><button class="btn g s" style="margin-top:8px" onclick="newKey()">ساخت کلید تازه</button>';
+$('#kw').innerHTML=h;window.__found=found}
+async function finishSetup(jwk){SALT=crypto.getRandomValues(new Uint8Array(16));VK=await kdf(PENDING_PIN,SALT);V={key:{kty:'EC',crv:'P-256',x:jwk.x,y:jwk.y,d:jwk.d},customers:[],notices:[],settings:{wa:'0728166262'}};await useKey(V.key);await save();setIdle();main()}
+function pickFound(i){finishSetup(window.__found[i])}
+async function pickFile(f){if(!f)return;const t=await f.text();let j;try{j=JSON.parse(t)}catch(e){j=null}const out=[];if(j&&j.type==='nn-key'&&j.ct){$('#kfe').innerHTML='<label>رمز این فایل<input id="kpw" type="password"></label><button class="btn s" style="margin-top:8px" onclick="openKeyFile()">باز کردن</button>';window.__kfile=j;return}
+findJwk(j==null?t:j,out,0);if(!out.length)return $('#kfe').textContent='در این فایل کلید خصوصی پیدا نشد.';finishSetup(out[0])}
+async function openKeyFile(){try{const j=window.__kfile,key=await kdf($('#kpw').value,ub64(j.salt));const jwk=await unseal(key,j);finishSetup(jwk)}catch(e){$('#kfe').insertAdjacentHTML('beforeend','<div class="bad">رمز فایل درست نیست</div>')}}
+async function newKey(){const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);const jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);await finishSetup(jwk);TAB='set';main();sheet('<h3>کلید تازه ساخته شد</h3><div class="m">این کلید عمومی را برای من بفرستید تا به برنامه اضافه کنم. بدون این کار، برنامه کدهای این صفحه را قبول نمی‌کند.</div><div class="code" style="margin:10px 0">'+esc(JSON.stringify(pubOf(V.key)))+'</div><button class="btn" onclick="copy(JSON.stringify(pubOf(V.key)))">کپی کلید عمومی</button> <button class="btn g" onclick="closeSheet()">بستن</button>')}
+/* ---------- صفحه‌ی اصلی ---------- */
+const TABS=[['dash','خلاصه'],['cust','مشتری‌ها'],['gen','ساخت کد'],['note','اطلاعیه‌ها'],['set','پشتیبان و تنظیمات']];
+function main(){const kn=matchKnown(V.key);$('#app').innerHTML='<div class="top"><b>مدیریت NN حساب</b><button class="btn g s" onclick="lockNow()">قفل</button></div><div class="wrap"><div class="tabs">'+TABS.map(t=>'<div class="tab'+(TAB===t[0]?' on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</div>').join('')+'</div><div id="pg"></div></div>';page()}
+function go(t){TAB=t;main()}
+function page(){({dash:pDash,cust:pCust,gen:pGen,note:pNote,set:pSet})[TAB]()}
+function stats(){const S={all:V.customers.length,ok:0,wn:0,bd:0,gr:0,pm:0};V.customers.forEach(c=>{S[status(c).k]++});S.rev=V.customers.reduce((a,c)=>a+(c.history||[]).reduce((b,h)=>b+(+h.amount||0),0),0);return S}
+function pDash(){const S=stats(),need=V.customers.map(c=>({c,s:status(c)})).filter(x=>x.s.k==='wn'||x.s.k==='bd').sort((a,b)=>(a.s.days)-(b.s.days));const kn=matchKnown(V.key);
+$('#pg').innerHTML=(kn?'':'<div class="c" style="border-color:var(--bad)"><b class="bad">هشدار: کلید فعلی در برنامه ثبت نیست</b><div class="m">کدهایی که با این کلید ساخته شود، در برنامه‌ی مشتری‌ها قبول نمی‌شود، مگر کلید عمومی (بخش تنظیمات) به برنامه اضافه شود.</div></div>')
++'<div class="grid"><div class="k"><small>همه‌ی مشتری‌ها</small><b>'+S.all+'</b></div><div class="k" style="--c:var(--ok)"><small>فعال</small><b>'+(S.ok+S.pm)+'</b></div><div class="k" style="--c:var(--warn)"><small>به‌زودی تمام می‌شود</small><b>'+S.wn+'</b></div><div class="k" style="--c:var(--bad)"><small>تمام‌شده</small><b>'+S.bd+'</b></div><div class="k" style="--c:#7c5cf0"><small>جمع دریافتی</small><b>'+S.rev.toLocaleString('en')+'</b></div></div>'
++'<div class="c"><div class="row"><h3 class="grow">نیاز به پیگیری</h3><button class="btn" onclick="go(\'gen\')">+ ساخت کد</button></div>'+(need.length?need.map(x=>cuRow(x.c,x.s)).join(''):'<div class="m">کسی در ۳۰ روز آینده تمام نمی‌شود.</div>')+'</div>'}
+function cuRow(c,s){const h=lastAct(c);return '<div class="cu"><div class="av">'+esc((c.name||'؟')[0])+'</div><div class="in"><b>'+esc(c.name)+'</b><small>'+(c.dev?esc(fmtDev(c.dev)):'بدون شناسه')+'</small>'+(c.phone?'<small>'+esc(c.phone)+'</small>':'')+'<span class="st '+s.k+'">'+s.t+'</span>'+(s.e?'<small>تا '+jd(s.e)+'</small>':'')+'</div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn s" onclick="actFor(\''+c.id+'\')">'+(h?'تمدید':'فعال‌سازی')+'</button>'+(c.phone&&(s.k==='wn'||s.k==='bd')?'<a class="btn g s" style="text-decoration:none;text-align:center" target="_blank" href="'+esc(wa(c.phone,'سلام '+c.name+'، '+(s.k==='bd'?'اعتبار NN حساب شما تمام شده است':'اعتبار NN حساب شما تا '+jd(s.e)+' است')+'. برای تمدید پیام بدهید.'))+'">یادآوری</a>':'')+'<button class="btn g s" onclick="custEdit(\''+c.id+'\')">ویرایش</button></div></div>'}
+function pCust(){const F=[['all','همه'],['ok','فعال'],['wn','به‌زودی'],['bd','تمام‌شده'],['gr','فعال‌نشده'],['pm','دائمی']];
+$('#pg').innerHTML='<div class="c"><div class="row"><input class="grow" id="q" placeholder="جستجو: نام، تلفن، شناسه" value="'+esc(QS)+'" oninput="QS=this.value;cList()"><button class="btn" onclick="custEdit()">+ مشتری</button></div><div class="chips">'+F.map(f=>'<div class="chip'+(FILT===f[0]?' on':'')+'" onclick="FILT=\''+f[0]+'\';pCust()">'+f[1]+'</div>').join('')+'</div><div id="cl"></div></div>';cList()}
+function cList(){const q=QS.trim().toLowerCase(),qd=norm(QS);const L=V.customers.map(c=>({c,s:status(c)})).filter(x=>(FILT==='all'||x.s.k===FILT)&&(!q||((x.c.name||'')+' '+(x.c.phone||'')).toLowerCase().includes(q)||(qd&&(x.c.dev||'').includes(qd)))).sort((a,b)=>b.s.s-a.s.s||(a.s.days==null?1e9:a.s.days)-(b.s.days==null?1e9:b.s.days));
+$('#cl').innerHTML=L.length?L.map(x=>cuRow(x.c,x.s)).join(''):'<div class="m" style="padding:10px 0">مشتری‌ای پیدا نشد.</div>'}
+function custEdit(id){const c=id?V.customers.find(x=>x.id===id):{name:'',phone:'',dev:'',note:''};sheet('<h3>'+(id?'ویرایش مشتری':'مشتری تازه')+'</h3><label>نام<input id="cn" value="'+esc(c.name)+'"></label><label>تلفن (واتساپ)<input id="cp" class="ltr" inputmode="tel" value="'+esc(c.phone)+'"></label><label>شناسه‌ی دستگاه (از صفحه‌ی قفل مشتری)<input id="cd" class="ltr" placeholder="XXXX-XXXX-XXXX" value="'+esc(c.dev?fmtDev(c.dev):'')+'"></label><label>یادداشت<input id="cm" value="'+esc(c.note||'')+'"></label><div id="ce" class="bad m"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="custSave(\''+(id||'')+'\')">ذخیره</button><button class="btn g" onclick="closeSheet()">لغو</button>'+(id?'<button class="btn d" style="margin-inline-start:auto" onclick="custDel(\''+id+'\')">حذف</button>':'')+'</div>')}
+async function custSave(id){const name=$('#cn').value.trim(),dev=norm($('#cd').value);if(!name)return $('#ce').textContent='نام را بنویسید';if(dev&&dev.length!==12)return $('#ce').textContent='شناسه باید ۱۲ حرف یا عدد باشد';const o={name,phone:$('#cp').value.trim(),dev,note:$('#cm').value.trim()};if(id)Object.assign(V.customers.find(x=>x.id===id),o);else V.customers.push(Object.assign({id:uid(),history:[],created:Date.now()},o));await save();closeSheet();page();toast('ذخیره شد')}
+async function custDel(id){if(!confirm('این مشتری و تاریخچه‌اش پاک شود؟'))return;V.customers=V.customers.filter(x=>x.id!==id);await save();closeSheet();page()}
+/* ---------- ساخت کد ---------- */
+let GP={cid:'',plan:'6'};
+function actFor(id){GP={cid:id,plan:'6'};TAB='gen';main()}
+function pGen(){const c=GP.cid?V.customers.find(x=>x.id===GP.cid):null,s=c?status(c):null;
+$('#pg').innerHTML='<div class="c"><h3>ساخت کد فعال‌سازی</h3><label>مشتری<select id="gc" onchange="GP.cid=this.value;pGen()"><option value="">— مشتری تازه —</option>'+V.customers.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','fa')).map(x=>'<option value="'+x.id+'"'+(x.id===GP.cid?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>'
++(c?'<div class="m" style="margin-top:8px">وضعیت فعلی: <span class="st '+s.k+'">'+s.t+'</span></div>':'<label>نام مشتری<input id="gn"></label><label>تلفن (واتساپ)<input id="gp" class="ltr" inputmode="tel"></label>')
++'<label>شناسه‌ی دستگاه<input id="gd" class="ltr" placeholder="XXXX-XXXX-XXXX" value="'+esc(c&&c.dev?fmtDev(c.dev):'')+'" oninput="gPrev()"></label>'
++'<label>مدت</label><div class="plans">'+[['6','۶ ماه','نیم‌سال'],['12','۱ سال','سالانه'],['p','دائمی','بدون پایان']].map(p=>'<div class="plan'+(GP.plan===p[0]?' on':'')+'" onclick="GP.plan=\''+p[0]+'\';pGen()">'+p[1]+'<small>'+p[2]+'</small></div>').join('')+'</div>'
++'<div class="row"><label class="grow">یا مدت دلخواه (ماه)<input id="gm" class="ltr" type="number" min="1" placeholder="مثلاً 3" oninput="GP.plan=\'c\';gPrev()"></label>'+(c&&s.e!=null&&s.days>=0?'<label class="grow" style="display:flex;gap:8px;align-items:center;margin-top:30px"><input type="checkbox" id="gt" style="width:auto;margin:0" onchange="gPrev()"> از امروز شروع کن (نه از پایان فعلی)</label>':'')+'</div>'
++'<div id="gv" class="c" style="margin:12px 0;background:#f6fbfa"></div>'
++'<div class="row"><label class="grow">مبلغ دریافتی (اختیاری)<input id="ga" class="ltr" type="number" inputmode="decimal"></label><label class="grow">یادداشت<input id="gx"></label></div><div id="ge" class="bad m" style="margin-top:8px"></div><button class="btn" style="width:100%;margin-top:10px" onclick="gMake()">ساخت کد</button></div>';gPrev()}
+function gCalc(){const c=GP.cid?V.customers.find(x=>x.id===GP.cid):null,s=c?status(c):null,t=todayU();let months=GP.plan==='p'?null:GP.plan==='c'?parseInt(($('#gm')||{}).value,10)||0:parseInt(GP.plan,10);if(GP.plan==='p')return {e:null,months:null,base:t};if(!(months>0))return {err:'مدت را انتخاب کنید',months};let base=t;const fromToday=$('#gt')&&$('#gt').checked;if(c&&s.e&&s.days>=0&&!fromToday)base=s.e;return {e:addMonths(base,months),months,base}}
+function gPrev(){const r=gCalc();$('#gv').innerHTML=r.err?'<span class="m">'+r.err+'</span>':(r.e===null?'<b>دائمی</b> — بدون تاریخ پایان':'<div>شروع از <b>'+jd(r.base)+'</b> ← فعال تا <b style="color:var(--ac2)">'+jd(r.e)+'</b></div><div class="m ltr">'+r.e+'</div>')}
+async function gMake(){const r=gCalc();if(r.err)return $('#ge').textContent=r.err;let c=GP.cid?V.customers.find(x=>x.id===GP.cid):null;const dev=norm($('#gd').value);if(dev.length!==12)return $('#ge').textContent='شناسه‌ی دستگاه باید ۱۲ حرف یا عدد باشد';
+let name;if(c){name=c.name}else{name=$('#gn').value.trim();if(!name)return $('#ge').textContent='نام مشتری را بنویسید'}
+const payload={d:dev,n:name,e:r.e},m=b64u(enc.encode(JSON.stringify(payload))),sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},SK,enc.encode(m)),code=m+'.'+b64u(sig);
+if(!c){c={id:uid(),name,phone:($('#gp')||{}).value?$('#gp').value.trim():'',dev,note:'',history:[],created:Date.now()};V.customers.push(c)}else if(c.dev!==dev){c.dev=dev}
+c.history=c.history||[];c.history.push({id:uid(),at:Date.now(),plan:GP.plan==='p'?'دائمی':(r.months+' ماه'),e:r.e,code,amount:+$('#ga').value||0,note:$('#gx').value.trim()});await save();GP.cid=c.id;showCode(c,c.history[c.history.length-1])}
+function msgFor(c,h){return 'سلام '+c.name+'\nکد فعال‌سازی NN حساب شما:\n\n'+h.code+'\n\n'+(h.e===null?'نوع: دائمی':'اعتبار تا: '+jd(h.e))+'\nطریقه: در برنامه، صفحه‌ی «فعال‌سازی»، کد را وارد کنید و «فعال کردن» را بزنید.'}
+function showCode(c,h){window.__cc={c,h};sheet('<h3>کد برای '+esc(c.name)+'</h3><div class="m">'+(h.e===null?'دائمی':'فعال تا '+jd(h.e))+' · '+esc(h.plan)+' · شناسه '+esc(fmtDev(c.dev))+'</div><div class="code" style="margin:10px 0">'+esc(h.code)+'</div><div class="row"><button class="btn" onclick="copy(__cc.h.code)">کپی کد</button><button class="btn g" onclick="copy(msgFor(__cc.c,__cc.h))">کپی پیام کامل</button>'+(c.phone?'<a class="btn g" style="text-decoration:none" target="_blank" href="'+esc(wa(c.phone,msgFor(c,h)))+'">ارسال با واتساپ</a>':'')+'</div><div class="row" style="margin-top:12px"><button class="btn g" onclick="closeSheet();TAB=\'cust\';main()">بستن</button></div>')}
+/* ---------- اطلاعیه‌ها ---------- */
+function pNote(){const nid=()=>'n'+(2+V.notices.length);$('#pg').innerHTML='<div class="c"><h3>اطلاعیه‌ی تازه برای برنامه</h3><div class="m">اطلاعیه‌ها در خود برنامه نوشته می‌شوند. بعد از ساخت، خط خروجی را به من بدهید تا به برنامه اضافه کنم.</div><label>عنوان<input id="nt"></label><label>متن<textarea id="nb" rows="4"></textarea></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ni" style="width:auto;margin:0"> مهم (با رنگ برجسته)</label><button class="btn" style="margin-top:12px" onclick="noteMake()">ساخت خط اطلاعیه</button></div>'
++(V.notices.length?'<div class="c"><h3>اطلاعیه‌های ساخته‌شده</h3>'+V.notices.slice().reverse().map(n=>'<div style="padding:8px 0;border-bottom:1px solid var(--ln)"><b>'+esc(n.title)+'</b><div class="m">'+esc(n.body)+'</div><div class="code" style="margin:6px 0;font-size:12px">'+esc(n.line)+'</div><button class="btn g s" onclick="copy(V.notices.find(x=>x.id===\''+n.id+'\').line)">کپی</button></div>').join('')+'</div>':'')}
+async function noteMake(){const t=$('#nt').value.trim(),b=$('#nb').value.trim();if(!t||!b)return toast('عنوان و متن را بنویسید');const id='n'+(2+V.notices.length),line='{id:'+JSON.stringify(id)+',title:'+JSON.stringify(t)+',body:'+JSON.stringify(b)+($('#ni').checked?',important:1':'')+'},';V.notices.push({id:id,title:t,body:b,line,at:Date.now()});await save();pNote();copy(line)}
+/* ---------- پشتیبان و تنظیمات ---------- */
+function pSet(){const kn=matchKnown(V.key),pk=JSON.stringify(pubOf(V.key));
+$('#pg').innerHTML='<div class="c"><h3>کلید فعال‌سازی</h3><div class="m ltr" style="margin-bottom:6px">'+esc(fp(V.key))+'</div>'+(kn?'<div class="okc"><b>✓ '+kn.n+'</b> — برنامه‌ی مشتری‌ها به این کلید اعتماد دارد.</div>':'<div class="bad"><b>این کلید در برنامه ثبت نیست.</b> کلید عمومی زیر را برای من بفرستید.</div>')+'<div class="code" style="margin:10px 0;font-size:12px">'+esc(pk)+'</div><div class="row"><button class="btn g s" onclick="copy(\''+pk.replace(/"/g,'&quot;')+'\')">کپی کلید عمومی</button><button class="btn g s" onclick="keyExport()">ذخیره کپی کلید (فایل رمزدار)</button></div></div>'
++'<div class="c"><h3>تست کد</h3><div class="m">کدی را بچسبانید تا بررسی شود با کلید شما و با کلیدهای برنامه درست است یا نه.</div><textarea id="tc" rows="3" class="ltr"></textarea><button class="btn g s" style="margin-top:8px" onclick="codeTest()">بررسی</button><div id="tr" class="m" style="margin-top:8px"></div></div>'
++'<div class="c"><h3>پشتیبان مشتری‌ها</h3><div class="row"><button class="btn g s" onclick="custExport()">ذخیره فهرست مشتری‌ها</button><label class="btn g s" style="margin:0;cursor:pointer">برگرداندن از فایل<input type="file" accept=".json" style="display:none" onchange="custImport(this.files[0])"></label><label class="btn g s" style="margin:0;cursor:pointer">ورود از پنل قدیمی<input type="file" accept=".json,.txt" style="display:none" onchange="legacyImport(this.files[0])"></label></div><div class="m" style="margin-top:8px">فایل پشتیبان نام و تلفن مشتری‌ها را دارد؛ جای امن نگه دارید.</div></div>'
++'<div class="c"><h3>رمز</h3><button class="btn g s" onclick="pinChange()">تغییر رمز</button></div>'}
+async function keyExport(){sheet('<h3>فایل رمزدار کلید</h3><div class="m">برای این فایل یک رمز بگذارید (می‌تواند همان رمز صفحه باشد). بدون این فایل، اگر مرورگر پاک شود کلید را از دست می‌دهید.</div><label>رمز فایل<input id="kp" type="password"></label><div class="row" style="margin-top:12px"><button class="btn" onclick="keyExportGo()">ذخیره فایل</button><button class="btn g" onclick="closeSheet()">لغو</button></div>')}
+async function keyExportGo(){const pw=$('#kp').value;if(pw.length<4)return toast('رمز حداقل ۴ حرف');const salt=crypto.getRandomValues(new Uint8Array(16)),key=await kdf(pw,salt),b=await seal(key,V.key);download('nn-key-backup.json',{type:'nn-key',v:1,salt:b64u(salt),iv:b.iv,ct:b.ct,pub:pubOf(V.key)});closeSheet();toast('فایل ذخیره شد')}
+async function codeTest(){const code=$('#tc').value.replace(/\s+/g,''),q=code.split('.'),o=$('#tr');if(q.length!==2)return o.innerHTML='<span class="bad">قالب کد درست نیست</span>';let pay;try{pay=JSON.parse(dec.decode(ub64(q[0])))}catch(e){return o.innerHTML='<span class="bad">متن کد خوانده نشد</span>'}
+const res=[];for(const k of [{n:'کلید شما',j:V.key}].concat(KNOWN.map(k=>({n:k.n,j:k})))){try{const key=await crypto.subtle.importKey('jwk',pubOf(k.j),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,ub64(q[1]),enc.encode(q[0])))res.push(k.n)}catch(e){}}
+o.innerHTML='دستگاه: <b class="ltr">'+esc(fmtDev(pay.d))+'</b> · نام: <b>'+esc(pay.n)+'</b> · پایان: <b>'+(pay.e==null?'دائمی':esc(pay.e)+' ('+jd(pay.e)+')')+'</b><br>امضا: '+(res.length?'<span class="okc"><b>✓ درست</b> با: '+res.join('، ')+'</span>':'<span class="bad"><b>با هیچ کلیدی نمی‌خواند</b></span>')}
+function custExport(){download('nn-customers-'+todayU()+'.json',{type:'nn-customers',v:1,customers:V.customers,notices:V.notices})}
+async function custImport(f){if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(e){return toast('فایل خوانده نشد')}if(!j||!Array.isArray(j.customers))return toast('این فایل پشتیبان مشتری‌ها نیست');let n=0;j.customers.forEach(c=>{const ex=V.customers.find(x=>x.id===c.id||(c.dev&&x.dev===c.dev));if(!ex){V.customers.push(c);n++}});(j.notices||[]).forEach(x=>{if(!V.notices.find(y=>y.id===x.id))V.notices.push(x)});await save();toast(n+' مشتری تازه اضافه شد');page()}
+function legacyFind(o,out,dp){if(o==null||dp>6)return;if(typeof o==='string'){const t=o.trim();if(t[0]==='['||t[0]==='{'){try{legacyFind(JSON.parse(t),out,dp+1)}catch(e){}}return}if(typeof o!=='object')return;
+if(Array.isArray(o)&&o.length&&o.every(x=>x&&typeof x==='object')){const nm=x=>x.name||x.n||x.customer||x.title,dv=x=>x.dev||x.device||x.deviceId||x.did||x.d||x.id||x.code,ex=x=>x.e||x.exp||x.expiry||x.expires||x.until||x.end,ok=o.filter(x=>nm(x)&&norm(dv(x)).length===12);if(ok.length){ok.forEach(x=>{const e=ex(x);out.push({name:String(nm(x)),dev:norm(dv(x)),phone:String(x.phone||x.tel||x.mobile||''),e:/^\d{4}-\d{2}-\d{2}/.test(String(e||''))?String(e).slice(0,10):null,perm:e==null&&!!(x.permanent||x.perm||x.lifetime)})});return}}
+for(const k in o)legacyFind(o[k],out,dp+1)}
+async function legacyImport(f){if(!f)return;const t=await f.text();let j;try{j=JSON.parse(t)}catch(e){j=t}const out=[];legacyFind(j,out,0);if(!out.length)return toast('مشتری قابل‌شناسایی پیدا نشد');window.__leg=out;sheet('<h3>ورود از پنل قدیمی</h3><div class="m">'+out.length+' مشتری پیدا شد. این‌ها با شناسه‌ی دستگاه و تاریخ پایان (اگر بود) اضافه می‌شوند. مشتری‌های تکراری رد می‌شوند.</div><div style="max-height:240px;overflow:auto;margin:10px 0">'+out.slice(0,60).map(x=>'<div class="m">'+esc(x.name)+' · '+esc(fmtDev(x.dev))+(x.e?' · تا '+x.e:'')+'</div>').join('')+'</div><div class="row"><button class="btn" onclick="legacyGo()">اضافه کن</button><button class="btn g" onclick="closeSheet()">لغو</button></div>')}
+async function legacyGo(){let n=0;window.__leg.forEach(x=>{if(V.customers.find(c=>c.dev===x.dev))return;V.customers.push({id:uid(),name:x.name,phone:x.phone,dev:x.dev,note:'ورود از پنل قدیمی',created:Date.now(),history:(x.e||x.perm)?[{id:uid(),at:Date.now(),plan:'ورود از پنل قدیمی',e:x.perm?null:x.e,code:'',amount:0,note:''}]:[]});n++});await save();closeSheet();toast(n+' مشتری اضافه شد');page()}
+function pinChange(){sheet('<h3>تغییر رمز</h3><label>رمز تازه<input id="np1" type="password"></label><label>تکرار<input id="np2" type="password"></label><div class="row" style="margin-top:12px"><button class="btn" onclick="pinGo()">ذخیره</button><button class="btn g" onclick="closeSheet()">لغو</button></div>')}
+async function pinGo(){const a=$('#np1').value;if(a.length<4)return toast('حداقل ۴ حرف');if(a!==$('#np2').value)return toast('دو رمز یکی نیست');SALT=crypto.getRandomValues(new Uint8Array(16));VK=await kdf(a,SALT);await save();closeSheet();toast('رمز عوض شد')}
+boot();
+</script></body></html>
